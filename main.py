@@ -1,5 +1,6 @@
 import pygame
 import constants
+import player as p
 from logger import log_state
 
 SCREEN_WIDTH = constants.SCREEN_WIDTH
@@ -15,6 +16,8 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
+    player = p.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
     while True:
         log_state()
 
@@ -23,8 +26,12 @@ def main():
                 return
         
         screen.fill("black")
+
+        player.draw(screen)
+
         pygame.display.flip()
         dt = clock.tick(60) / 1000
+
         
 
 
