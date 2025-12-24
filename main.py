@@ -1,10 +1,10 @@
 import pygame
-import constants
-import player as p
+from player import Player
+from asteroidfield import AsteroidField
+from asteroid import Asteroid
+from constants import *
 from logger import log_state
 
-SCREEN_WIDTH = constants.SCREEN_WIDTH
-SCREEN_HEIGHT = constants.SCREEN_HEIGHT
 dt = 0
 clock = pygame.time.Clock()
 
@@ -19,12 +19,16 @@ def main():
     # Create Groups
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
 
     # Add Classes to respective groups
-    p.Player.containers = (updatable, drawable)
+    AsteroidField.containers = (updatable)
+    Asteroid.containers = (updatable, drawable, asteroids)
+    Player.containers = (updatable, drawable)
 
-    # Create player object
-    player = p.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    # Create objects
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    asteroidfield = AsteroidField()
 
     while True:
         log_state()
